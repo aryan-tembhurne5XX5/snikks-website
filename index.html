@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snikks – Not Just Chips. A Crunch Revolution.</title>
+  <meta name="description"
+    content="Snikks by Crisp & Co – India's boldest premium banana chips from Burhanpur, MP. No palm oil. Gluten free. Zero trans fat. Snack smart." />
+  <meta name="keywords"
+    content="Snikks banana chips, premium banana chips India, no palm oil chips, gluten free chips, Burhanpur MP, Crisp and Co" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,900&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <!-- GSAP CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/SplitText.min.js"></script>
+
+  <!-- Lenis Smooth Scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body data-flavor="tomato">
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- LOADER -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div id="loader" class="loader">
+    <div class="loader-bg"></div>
+    <div class="loader-content">
+      <div class="loader-chips-rain" id="loaderChips"></div>
+      <div class="loader-logo-wrap">
+        <img src="Photos/clean/logo_wordmark.png" alt="Snikks" class="loader-logo-img" id="loaderLogo" />
+      </div>
+      <div class="loader-bar-wrap">
+        <div class="loader-bar">
+          <div class="loader-fill" id="loaderFill"></div>
+        </div>
+      </div>
+      <p class="loader-tagline" id="loaderTagline">Crunching something epic…</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- CUSTOM CURSOR -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div id="cursor" class="cursor">
+    <img src="Photos/clean/chips_loose.png" class="cursor-chip" alt="Chip" />
+  </div>
+  <div id="cursorTrail" class="cursor-trail"></div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- NAV -->
+  <!-- ═══════════════════════════════════════════ -->
+  <nav id="nav" class="nav">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo-link">
+        <img src="Photos/clean/logo_wordmark.png" alt="Snikks" class="nav-logo-img" />
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#why" class="nav-link" data-text="Why Snikks">Why Snikks</a></li>
+        <li><a href="#products" class="nav-link" data-text="Products">Products</a></li>
+        <li><a href="#founder" class="nav-link" data-text="Founder">Founder</a></li>
+        <li><a href="#journey" class="nav-link" data-text="Journey">Journey</a></li>
+        <li><a href="#health" class="nav-link" data-text="Health">Health</a></li>
+      </ul>
+      <a href="#cta" class="nav-cta-btn btn-flavor" id="navCtaBtn">Order Now</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SECTION 1: HERO -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="hero" class="hero">
+    <!-- Dynamic gradient bg -->
+    <div class="hero-gradient" id="heroGradient"></div>
+
+    <!-- Particle / oil splash canvas -->
+    <canvas id="heroCanvas" class="hero-canvas"></canvas>
+
+    <!-- Floating decorative rings -->
+    <div class="hero-rings">
+      <div class="hring hring-1"></div>
+      <div class="hring hring-2"></div>
+      <div class="hring hring-3"></div>
+    </div>
+
+    <div class="hero-content-grid">
+      <!-- Left: Copy -->
+      <div class="hero-copy">
+        <div class="hero-badge" id="heroBadge">
+          <span class="hbadge-dot"></span>
+          <span>Made in Burhanpur, Madhya Pradesh</span>
+        </div>
+
+        <h1 class="hero-h1" id="heroH1">
+          <span class="h1-line" id="h1l1">Snikks.</span>
+          <span class="h1-line h1-sub" id="h1l2">Not Just Chips.</span>
+          <span class="h1-line h1-accent" id="h1l3">A Crunch Revolution.</span>
+        </h1>
+
+        <p class="hero-desc" id="heroDesc">
+          India's boldest banana chips. No palm oil. No compromise.
+          Crafted with rice bran oil in the heart of India's banana belt.
+        </p>
+
+        <div class="hero-actions" id="heroActions">
+          <a href="#products" class="btn btn-primary btn-flavor" id="btn-explore">
+            <span>Explore Flavours</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+          <a href="#why" class="btn btn-ghost">Our Story</a>
+        </div>
+
+        <div class="hero-trust" id="heroTrust">
+          <div class="trust-chip">No Palm Oil</div>
+          <div class="trust-chip">Gluten Free</div>
+          <div class="trust-chip">Zero Trans Fat</div>
+        </div>
+      </div>
+
+      <!-- Right: Floating Product -->
+      <div class="hero-product-wrap" id="heroProductWrap">
+        <div class="hero-product-glow" id="heroProductGlow"></div>
+        <img src="Photos/clean/banana_tomato_decor.png" class="floating-decor banana-tomato" alt="Decor" />
+        <img src="Photos/clean/tomato_twist_pack.png" alt="Snikks Banana Chips" class="hero-product-img"
+          id="heroProductImg" />
+        <!-- Orbit labels -->
+        <div class="orbit-label orbit-label-1" id="ol1">
+          <span class="ol-dot" style="background:#F5C842"></span>No Palm Oil
+        </div>
+        <div class="orbit-label orbit-label-2" id="ol2">
+          <span class="ol-dot" style="background:#7CB342"></span>Rice Bran Oil
+        </div>
+        <div class="orbit-label orbit-label-3" id="ol3">
+          <span class="ol-dot" style="background:#E53935"></span>Gluten Free
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll hint -->
+    <div class="hero-scroll-hint" id="heroScrollHint">
+      <div class="scroll-line"></div>
+      <span>Scroll to discover</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- MARQUEE STRIP -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div class="marquee-section flavor-bg-strip" id="marqueeStrip">
+    <div class="marquee-track">
+      <div class="marquee-inner">
+        <span>BANANA CHIPS</span><span class="mdot">✦</span>
+        <span>NO PALM OIL</span><span class="mdot">✦</span>
+        <span>GLUTEN FREE</span><span class="mdot">✦</span>
+        <span>CRUNCH CULT</span><span class="mdot">✦</span>
+        <span>MADE IN INDIA</span><span class="mdot">✦</span>
+        <span>ZERO TRANS FAT</span><span class="mdot">✦</span>
+        <span>BANANA CHIPS</span><span class="mdot">✦</span>
+        <span>NO PALM OIL</span><span class="mdot">✦</span>
+        <span>GLUTEN FREE</span><span class="mdot">✦</span>
+        <span>CRUNCH CULT</span><span class="mdot">✦</span>
+        <span>MADE IN INDIA</span><span class="mdot">✦</span>
+        <span>ZERO TRANS FAT</span><span class="mdot">✦</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SECTION 2: WHY SNIKKS -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="why" class="why section-dark">
+    <div class="container">
+      <div class="why-grid">
+        <!-- Left Text -->
+        <div class="why-copy">
+          <p class="eyebrow" id="whyEye">Why Snikks?</p>
+          <h2 class="section-h2" id="whyH2">
+            <span class="split-line">More than a snack.</span>
+            <span class="split-line">A movement.</span>
+          </h2>
+
+          <div class="why-pillars">
+            <div class="pillar" id="pillar1">
+              <div class="pillar-body">
+                <h3>Supports Farmers</h3>
+                <p>Direct from banana farmers of Madhya Pradesh, India's banana heartland.</p>
+              </div>
+            </div>
+            <div class="pillar" id="pillar2">
+              <div class="pillar-body">
+                <h3>Healthier Oils</h3>
+                <p>Rice bran oil only. Never palm oil. Your heart, the planet — both win.</p>
+              </div>
+            </div>
+            <div class="pillar" id="pillar3">
+              <div class="pillar-body">
+                <h3>Indian → Global</h3>
+                <p>Born in Burhanpur. Destined for the world. India's snack on the global stage.</p>
+              </div>
+            </div>
+            <div class="pillar" id="pillar4">
+              <div class="pillar-body">
+                <h3>Own Factory</h3>
+                <p>From raw banana to crispy pack — everything under our roof. Zero middlemen.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Scrolling product images -->
+        <div class="why-images" id="whyImages">
+          <div class="why-img-card wic-1">
+            <img src="Photos/clean/3.png" alt="Snikks flavour lineup" />
+            <div class="wic-label">Natural Ingredients</div>
+          </div>
+          <div class="why-img-card wic-2">
+            <img src="Photos/clean/2.png" alt="Snikks Tomato Rasila" />
+            <div class="wic-label">Premium Packaging</div>
+          </div>
+          <div class="why-img-card wic-3">
+            <img src="Photos/clean/1.png" alt="Full lineup" class="img-transparent" />
+            <div class="wic-label">Crunch Cult</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SECTION 3: PRODUCT SHOWCASE -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="products" class="products section-light">
+    <div class="container">
+      <p class="eyebrow center" id="prodEye">Pick Your Crunch</p>
+      <h2 class="section-h2 center" id="prodH2">
+        <span class="split-line">5 Bold Flavours.</span>
+        <span class="split-line accent-text">Infinite Cravings.</span>
+      </h2>
+
+      <!-- Flavor Switcher Tabs -->
+      <div class="flavor-tabs" id="flavorTabs">
+
+        <button class="ftab active" data-flavor="tomato" data-index="0" id="ftab-tomato">
+          <span class="ftab-dot" style="background:#E53935"></span>Tomato Twist
+        </button>
+        <button class="ftab" data-flavor="mint" data-index="1" id="ftab-mint">
+          <span class="ftab-dot" style="background:#7CB342"></span>Mint Masala
+        </button>
+        <button class="ftab" data-flavor="cocktail" data-index="2" id="ftab-cocktail">
+          <span class="ftab-dot" style="background:#8E24AA"></span>Cocktail Masala
+        </button>
+        <button class="ftab" data-flavor="cream" data-index="3" id="ftab-cream">
+          <span class="ftab-dot" style="background:#FB8C00"></span>Cream Onion
+        </button>
+        <button class="ftab" data-flavor="rasila" data-index="4" id="ftab-rasila">
+          <span class="ftab-dot" style="background:#B71C1C"></span>Tomato Rasila
+        </button>
+      </div>
+
+      <!-- Product stage -->
+      <div class="product-stage" id="productStage">
+        <!-- Background blob that changes color -->
+        <div class="product-blob" id="productBlob"></div>
+
+        <!-- Product display -->
+        <div class="product-display" id="productDisplay">
+          <div class="pd-image-wrap" id="pdImageWrap">
+            <img src="Photos/clean/tomato_twist_pack.png" alt="Tomato Twist" class="pd-image active"
+              data-flavor="tomato" id="pdImg0" />
+            <img src="Photos/clean/pack_mint_v2.png" alt="Mint Masala" class="pd-image" data-flavor="mint"
+              id="pdImg1" />
+            <img src="Photos/clean/pack_cocktail_v2.png" alt="Cocktail Masala" class="pd-image" data-flavor="cocktail"
+              id="pdImg2" />
+            <img src="Photos/clean/pack_cream_v2.png" alt="Cream Onion" class="pd-image" data-flavor="cream"
+              id="pdImg3" />
+            <img src="Photos/clean/pack_tomato_rasila.png" alt="Tomato Rasila" class="pd-image" data-flavor="rasila"
+              id="pdImg4" />
+          </div>
+
+          <div class="pd-info" id="pdInfo">
+            <div class="pdi-flavor-name" id="pdiName">Tomato Twist</div>
+            <h3 class="pdi-tagline" id="pdiTagline">The Tangy Icon</h3>
+            <p class="pdi-desc" id="pdiDesc">
+              Bold tomato meets the crunch of premium banana chips. Every bite is a burst of India's favourite flavour —
+              reimagined.
+            </p>
+            <div class="pdi-badges" id="pdiBadges">
+              <span>🍅 Tomato Rasila</span>
+              <span>No Palm Oil</span>
+              <span>Gluten Free</span>
+            </div>
+            <div class="pdi-crunch-meter" id="pdiMeter">
+              <span class="cm-label">Crunch Level</span>
+              <div class="cm-bar">
+                <div class="cm-fill flavor-bg" id="cmFill" style="width:90%"></div>
+              </div>
+              <span class="cm-val" id="cmVal">MAX</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- All flavours fanned -->
+        <div class="product-fan-wrap">
+          <img src="Photos/clean/packs_all_fanned.png" alt="All Snikks Flavours" class="product-fan-img"
+            id="productFanImg" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SECTION 4: FOUNDER STORY -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="founder" class="founder section-dark">
+    <div class="founder-bg-art" id="founderBgArt"></div>
+    <div class="container">
+      <p class="eyebrow center" id="founderEye">The Founder Story</p>
+      <h2 class="section-h2 center" id="founderH2">
+        <span class="split-line">From Corporate</span>
+        <span class="split-line accent-text">to Crunch Factory.</span>
+      </h2>
+
+      <!-- Timeline -->
+      <div class="timeline" id="founderTimeline">
+        <div class="timeline-line">
+          <div class="timeline-line-fill" id="timelineFill"></div>
+        </div>
+
+        <div class="tlitem" id="tl1">
+          <div class="tl-dot flavor-bg">2020</div>
+          <div class="tl-card">
+            <h3>The Leap of Faith</h3>
+            <p>Harshal Lande walks away from a high-paying multinational job. Everyone said "why?" He said "why not?"
+            </p>
+          </div>
+        </div>
+
+        <div class="tlitem tlitem-right" id="tl2">
+          <div class="tl-dot flavor-bg">2021</div>
+          <div class="tl-card">
+            <h3>Building in Burhanpur</h3>
+            <p>In India's banana heartland, Harshal builds Crisp & Co's first factory — brick by brick, dream by dream.
+            </p>
+          </div>
+        </div>
+
+        <div class="tlitem" id="tl3">
+          <div class="tl-dot flavor-bg">2022</div>
+          <div class="tl-card">
+            <h3>Snikks is Born</h3>
+            <p>The brand launches with a bold vision: modernise traditional banana chips for the Indian premium snacking
+              market.</p>
+          </div>
+        </div>
+
+        <div class="tlitem tlitem-right" id="tl4">
+          <div class="tl-dot flavor-bg">2023</div>
+          <div class="tl-card">
+            <h3>Government Backed</h3>
+            <p>Snikks earns recognition through government startup initiatives. Validation you can taste in every
+              crunchy bite.</p>
+          </div>
+        </div>
+
+        <div class="tlitem" id="tl5">
+          <div class="tl-dot flavor-bg">2024+</div>
+          <div class="tl-card highlight-card">
+            <h3>Going Global</h3>
+            <p>Snikks is on an unstoppable path — putting Indian snacks on the world map. Join the Crunch Cult.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quote -->
+      <div class="founder-quote" id="founderQuote">
+        <div class="fq-marks">"</div>
+        <blockquote>Innovation you can munch on.<br />Here's to making India proud — one crunchy bite at a time.
+        </blockquote>
+        <cite>— Harshal Lande, Founder, Snikks / Crisp & Co</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SECTION 5: FARM TO PACK (Horizontal Scroll) -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="journey" class="journey-section">
+    <div class="journey-sticky" id="journeySticky">
+      <div class="journey-header">
+        <p class="eyebrow">From Farm to Pack</p>
+        <h2 class="section-h2">Every step.<br /><span class="accent-text">Every crunch.</span></h2>
+      </div>
+
+      <div class="journey-track" id="journeyTrack">
+        <div class="journey-inner" id="journeyInner">
+
+          <div class="jstep" id="js1">
+            <div class="jstep-num flavor-text">01</div>
+            <h3 class="jstep-title">Farmer Partners</h3>
+            <p class="jstep-desc">Local banana farmers in Burhanpur supply hand-picked, premium grade raw bananas
+              directly to our factory.</p>
+            <div class="jstep-detail">Madhya Pradesh Banana Farmers<br />Direct Procurement</div>
+          </div>
+
+          <div class="jstep" id="js2">
+            <div class="jstep-num flavor-text">02</div>
+            <h3 class="jstep-title">Banana Harvest</h3>
+            <p class="jstep-desc">The finest Nendran and raw banana varieties are carefully selected for maximum crunch
+              and natural flavour.</p>
+            <div class="jstep-detail">Nendran Variety<br />Hand Sorted</div>
+          </div>
+
+          <div class="jstep" id="js3">
+            <div class="jstep-num flavor-text">03</div>
+            <h3 class="jstep-title">Processing</h3>
+            <p class="jstep-desc">Precision slicing, seasoning with all-natural spices, fried exclusively in rice bran
+              oil — never palm oil.</p>
+            <div class="jstep-detail">Rice Bran Oil Only<br />Zero Additives</div>
+          </div>
+
+          <div class="jstep" id="js4">
+            <div class="jstep-num flavor-text">04</div>
+            <h3 class="jstep-title">Quality Check</h3>
+            <p class="jstep-desc">Rigorous quality control ensures every chip meets Snikks' premium standard — crunchy,
+              flavourful, clean.</p>
+            <div class="jstep-detail">FSSAI Compliant<br />Zero Compromise</div>
+          </div>
+
+          <div class="jstep" id="js5">
+            <div class="jstep-num flavor-text">05</div>
+            <h3 class="jstep-title">Premium Packaging</h3>
+            <p class="jstep-desc">Sealed in bold, vibrant packaging that preserves freshness and makes a statement on
+              every shelf.</p>
+            <div class="jstep-detail">Nitrogen Flushed<br />Extended Shelf Life</div>
+          </div>
+
+          <div class="jstep" id="js6">
+            <div class="jstep-num flavor-text">06</div>
+            <h3 class="jstep-title">Delivered Fresh</h3>
+            <p class="jstep-desc">From our Burhanpur factory straight to your hands. Fresh crunch, every single time.
+            </p>
+            <div class="jstep-detail">Pan India Delivery<br />Fast Shipping</div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="journey-progress">
+        <div class="jp-fill flavor-bg" id="jpFill"></div>
+      </div>
+    </div>
+    <!-- This div creates scroll distance for the sticky -->
+    <div class="journey-spacer" id="journeySpacer"></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SECTION 6: HEALTH & INGREDIENTS -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="health" class="health section-light">
+    <div class="container">
+      <div class="health-grid">
+        <div class="health-copy">
+          <p class="eyebrow" id="healthEye">Clean. Pure. Bold.</p>
+          <h2 class="section-h2" id="healthH2">
+            <span class="split-line">Snack Smart.</span>
+            <span class="split-line accent-text">Snack Clean.</span>
+          </h2>
+          <p class="health-para" id="healthPara">
+            We believe what goes inside matters as much as what's on the outside.
+            Snikks is built on honest ingredients, transparent sourcing, and bold flavours without any of the bad stuff.
+          </p>
+          <img src="Photos/clean/chips_bowl.png" alt="Snikks Banana Chips" class="health-ingr-img" id="healthIngrImg" />
+          <img src="Photos/clean/natural_ing.png" alt="Natural Ingredients" class="health-decor natural-ing" />
+        </div>
+
+        <div class="health-badges-grid" id="healthBadgesGrid">
+          <div class="hbadge" id="hb1">
+            <div class="hbadge-label">NO Palm Oil</div>
+            <div class="hbadge-sub">Uses heart-healthy rice bran oil</div>
+          </div>
+          <div class="hbadge" id="hb2">
+            <div class="hbadge-label">Gluten Free</div>
+            <div class="hbadge-sub">Safe for all snackers</div>
+          </div>
+          <div class="hbadge" id="hb3">
+            <div class="hbadge-label">Zero Trans Fat</div>
+            <div class="hbadge-sub">Clean label promise</div>
+          </div>
+          <div class="hbadge" id="hb4">
+            <div class="hbadge-label">No Onion Garlic</div>
+            <div class="hbadge-sub">Jain & Sattvic friendly</div>
+          </div>
+          <div class="hbadge hbadge-wide" id="hb5">
+            <div class="hbadge-label">Rice Bran Oil</div>
+            <div class="hbadge-sub">Rich in Vitamin E. Low in saturated fats. Better for your heart.</div>
+          </div>
+          <div class="hbadge hbadge-wide" id="hb6">
+            <div class="hbadge-label">100% Real Banana</div>
+            <div class="hbadge-sub">No artificial flavours. No preservatives. Just the real deal.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SECTION 7: BRAND VISION (BIG STATEMENT) -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="vision" class="vision section-dark">
+    <div class="vision-bg" id="visionBg"></div>
+    <div class="container">
+      <div class="vision-content" id="visionContent">
+        <p class="eyebrow center" id="visionEye">Our Ambition</p>
+        <div class="vision-statement" id="visionStatement">
+          <div class="vs-line" id="vsl1">We're not building</div>
+          <div class="vs-line vs-accent" id="vsl2">a snack company.</div>
+          <div class="vs-line" id="vsl3">We're building</div>
+          <div class="vs-line vs-big" id="vsl4">India's next</div>
+          <div class="vs-line vs-big vs-accent" id="vsl5">global food brand.</div>
+        </div>
+
+        <div class="vision-stats" id="visionStats">
+          <div class="vstat" id="vst1">
+            <div class="vstat-num" data-target="5">0</div>
+            <div class="vstat-label">Bold Flavours</div>
+          </div>
+          <div class="vstat" id="vst2">
+            <div class="vstat-num" data-target="100">0</div>
+            <div class="vstat-label">% Rice Bran Oil</div>
+          </div>
+          <div class="vstat" id="vst3">
+            <div class="vstat-num" data-target="0">100</div>
+            <div class="vstat-label">% Palm Oil</div>
+          </div>
+          <div class="vstat" id="vst4">
+            <div class="vstat-num" data-target="1">0</div>
+            <div class="vstat-label">Crunch Revolution</div>
+          </div>
+        </div>
+
+        <div class="vision-flags" id="visionFlags">
+          <div class="vflag">Made in Madhya Pradesh</div>
+          <div class="vflag">Govt. Backed Startup</div>
+          <div class="vflag">Global Ambition</div>
+          <div class="vflag">Farmer First</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SECTION 8: CTA -->
+  <!-- ═══════════════════════════════════════════ -->
+  <section id="cta" class="cta-section">
+    <div class="cta-bg flavor-bg-gradient" id="ctaBg"></div>
+    <div class="cta-noise"></div>
+    <div class="container">
+      <div class="cta-content" id="ctaContent">
+        <div class="cta-product-float" id="ctaProductFloat">
+          <img src="Photos/clean/packs_all_fanned.png" alt="All Snikks Flavours" class="cta-fan-img" />
+          <img src="Photos/clean/shop now.png" alt="Shop Now" class="shop-now-img" />
+        </div>
+
+        <p class="eyebrow center" style="color:rgba(255,255,255,0.7)" id="ctaEye">Join the Revolution</p>
+        <h2 class="cta-h2" id="ctaH2">
+          Become part of the<br /><em>Crunch Cult.</em>
+        </h2>
+        <p class="cta-sub" id="ctaSub">
+          Order Snikks, become a distributor, or follow our flavour journey across India.
+        </p>
+
+        <div class="cta-btns" id="ctaBtns">
+          <a href="mailto:hello@snikks.in" class="btn btn-white" id="cta-order">
+            Order Now
+          </a>
+          <a href="mailto:distribute@snikks.in" class="btn btn-outline-white" id="cta-dist">
+            Become Distributor
+          </a>
+          <a href="https://instagram.com" target="_blank" rel="noopener" class="btn btn-outline-white" id="cta-ig">
+            Follow Journey
+          </a>
+        </div>
+
+        <div class="cta-meta" id="ctaMeta">
+          <span>🏢 Crisp & Co, Burhanpur, Madhya Pradesh</span>
+          <span>·</span>
+          <span>🇮🇳 Made in India</span>
+          <span>·</span>
+          <span>🌿 No Palm Oil</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- FOOTER -->
+  <!-- ═══════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="Photos/clean/logo_wordmark.png" alt="Snikks" class="footer-logo" />
+          <p>India's boldest banana chips brand.<br />Crafted with love in Burhanpur, MP.</p>
+          <p class="footer-tagline">Innovation you can munch on.</p>
+        </div>
+        <div class="footer-nav">
+          <h4>Navigate</h4>
+          <a href="#why">Why Snikks</a>
+          <a href="#products">Products</a>
+          <a href="#founder">Founder</a>
+          <a href="#journey">Farm to Pack</a>
+          <a href="#health">Health</a>
+        </div>
+        <div class="footer-contact">
+          <h4>Connect</h4>
+          <a href="mailto:hello@snikks.in">hello@snikks.in</a>
+          <a href="https://instagram.com" target="_blank">Instagram</a>
+          <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+          <p>Under Crisp & Co<br />Burhanpur, Madhya Pradesh</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Snikks – Crisp & Co. All rights reserved.</p>
+        <p>Made with ❤️ in India. <span class="footer-crunch">One crunchy bite at a time.</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
